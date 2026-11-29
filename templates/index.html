@@ -7,16 +7,22 @@
 </head>
 <body>
     <div>
-        <h3>Форма с POST и многострочное поле.</h3>
-        <form action="/add" method="post">
-            <input type="text" name="title" placeholder="Заголовок">
-            <textarea name="text" placeholder="Текст поста"></textarea>
-            <button type="submit">Опубликовать</button>
-        </form>
+        {% if session.get("user_id") %}
+            <span>Вы вошли</span>
+            <h3>Форма с POST и многострочное поле.</h3>
+            <form action="{{ url_for('add') }}" method="post">
+                <input type="text" name="title" placeholder="Заголовок">
+                <textarea name="text" placeholder="Текст поста"></textarea>
+                <button type="submit">Опубликовать</button>
+            </form>
+            <form action="{{ url_for('logout') }}" method="post">
+                <button type="submit">Выйти</button>
+            </form>
+        {% else %}
+            <a href="{{ url_for('registration') }}">Регистрация</a>
+            <a href="{{ url_for('login') }}">Вход</a>
+        {% endif %}
 
-        <a href="">Список постов</a>
-        <a href="{{ url_for('registration') }}">Регистрация</a>
-        <a href="{{ url_for('login') }}">Вход</a>
     </div>
 
     <div>
@@ -24,9 +30,11 @@
                 {% for post in result %}
                     <p>Заголовок пост: {{post["title"]}}</p>
                     <p>Текст поста: {{post["text"]}}</p>
-                    <form action="/delete/{{ post['id'] }}" method="post">
-                        <button type="submit">Удалить</button>
-                    </form>
+                    {% if session.get("user_id") %}
+                        <form action="/delete/{{ post['id'] }}" method="post">
+                            <button type="submit">Удалить</button>
+                        </form>
+                    {% endif %}
                 {% endfor %}
             {% else %}
                 <p>Постов нет.</p>

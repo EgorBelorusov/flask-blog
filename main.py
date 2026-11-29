@@ -29,6 +29,15 @@ def index():
 
 
 
+@app.route("/logout", methods=["POST"])
+def logout():
+    session.clear()
+    return redirect(url_for("index"))
+
+
+
+
+
 @app.route("/register")
 def registration():
     return render_template("register.html")

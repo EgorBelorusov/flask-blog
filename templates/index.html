@@ -22,7 +22,6 @@
             <a href="{{ url_for('registration') }}">Регистрация</a>
             <a href="{{ url_for('login') }}">Вход</a>
         {% endif %}
-
     </div>
 
     <div>
@@ -30,6 +29,7 @@
                 {% for post in result %}
                     <p>Заголовок пост: {{post["title"]}}</p>
                     <p>Текст поста: {{post["text"]}}</p>
+                    <p>Автор: {{post["author_name"]}} {{post["author_surname"]}}</p>
                     {% if session.get("user_id") %}
                         <form action="/delete/{{ post['id'] }}" method="post">
                             <button type="submit">Удалить</button>

@@ -8,14 +8,6 @@ def init_db():
     connection = sqlite3.connect(DB_NAME)
     cursor = connection.cursor()
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS posts(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            title TEXT NOT NULL,
-            text TEXT NOT NULL,
-            created_at TEXT DEFAULT CURRENT_TIMESTAMP
-        )
-        """)
-    cursor.execute("""
         CREATE TABLE IF NOT EXISTS users(
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             surname TEXT NOT NULL,
@@ -26,6 +18,16 @@ def init_db():
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    cursor.execute("""
+            CREATE TABLE IF NOT EXISTS posts(
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                author_id INTEGER NOT NULL,
+                title TEXT NOT NULL,
+                text TEXT NOT NULL,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (author_id) REFERENCES users(id)
+            )
+            """)
     connection.commit()
     connection.close()
 
@@ -38,8 +40,9 @@ def get_posts():
     connection = sqlite3.connect(DB_NAME)
     connection.row_factory = sqlite3.Row
     cursor = connection.cursor()
-    cursor.execute("SELECT * FROM posts ORDER BY id DESC")
+    cursor.execute("SELECT posts.id, posts.title, posts.text, posts.created_at, users.name AS author_name, users.surname AS author_surname FROM posts JOIN users ON users.id = posts.author_id ORDER BY posts.id DESC")
     posts = cursor.fetchall()
+    connection.close()
 
     return posts
 
@@ -70,11 +73,11 @@ def get_user_by_email(email):
 
 
 
-def add_post(title, text):
+def add_post(title, text, author):
     if title:
         connection = sqlite3.connect(DB_NAME)
         cursor = connection.cursor()
-        cursor.execute("INSERT INTO posts (title, text) VALUES (?, ?)", (title, text))
+        cursor.execute("INSERT INTO posts (author_id, title, text) VALUES (?, ?, ?)", (author, title, text))
         connection.commit()
         connection.close()
 

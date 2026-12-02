@@ -119,9 +119,13 @@ def register():
 
 @app.route("/add", methods=["POST"])
 def add():
+    if session.get('user_id') is None:
+        return redirect(url_for("login"))
+
+    number_user = session.get('user_id')
     title = request.form.get("title", "").strip() # сервер находит данные из текстового поля (input) по его имени name="title" и сохраняет их в переменную title
     text = request.form.get("text", "").strip() # сервер находит данные из большого текстового поля (textarea) по его имени name="text" и сохраняет их в переменную text
-    add_post(title, text)
+    add_post(title, text, number_user)
 
     return redirect(url_for("index")) # перенаправляет на другой адрес, а url_for возвращает адрес который привязан к функции в скобках
 
@@ -129,8 +133,11 @@ def add():
 
 
 
-@app.route("/delete/<int:post_id>", methods=["Post"])
+@app.route("/delete/<int:post_id>", methods=["POST"])
 def delete(post_id):
+    if session.get('user_id') is None:
+        return redirect(url_for("login"))
+
     delete_posts(post_id)
 
     return redirect(url_for("index"))

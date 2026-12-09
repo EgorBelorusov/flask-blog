@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css')}}">
+</head>
+<body>
+    <div>
+        <div>
+            {% if error %}
+                <p>{{ error }}</p>
+            {% endif %}
+        </div>
+        <form action="/edit/{{ post_id }}" method="post">
+            <input type="text" name="title" value="{{ title }}">
+            <textarea name="text">{{ text }}</textarea>
+            <button type="submit">Изменить</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,7 +1,6 @@
 import sqlite3
 
 
-
 DB_NAME = "blog.db"
 
 def init_db():
@@ -40,11 +39,37 @@ def get_posts():
     connection = sqlite3.connect(DB_NAME)
     connection.row_factory = sqlite3.Row
     cursor = connection.cursor()
-    cursor.execute("SELECT posts.id, posts.title, posts.text, posts.created_at, users.name AS author_name, users.surname AS author_surname FROM posts JOIN users ON users.id = posts.author_id ORDER BY posts.id DESC")
+    cursor.execute("SELECT posts.id, posts.author_id, posts.title, posts.text, posts.created_at, users.name AS author_name, users.surname AS author_surname FROM posts JOIN users ON users.id = posts.author_id ORDER BY posts.id DESC")
     posts = cursor.fetchall()
     connection.close()
 
     return posts
+
+
+
+
+
+def get_post(post_id):
+    connection = sqlite3.connect(DB_NAME)
+    connection.row_factory = sqlite3.Row
+    cursor = connection.cursor()
+    cursor.execute("SELECT posts.id, posts.author_id, posts.title, posts.text, posts.created_at, users.name AS author_name, users.surname AS author_surname FROM posts JOIN users ON users.id = posts.author_id  WHERE posts.id = ?", (post_id,))
+    post = cursor.fetchone()
+    connection.close()
+
+    return post
+
+
+
+
+
+def update_post(post_id, text, title):
+    connection = sqlite3.connect(DB_NAME)
+    cursor = connection.cursor()
+    cursor.execute("UPDATE posts SET title = ?, text = ? WHERE id = ?", (title, text, post_id))
+    connection.commit()
+    connection.close()
+
 
 
 
@@ -110,5 +135,11 @@ def delete_posts(post_id):
     cursor.execute("DELETE FROM posts WHERE id = ?", (post_id,))
     connection.commit()
     connection.close()
+
+
+
+
+
+
 
 

@@ -30,7 +30,8 @@
                     <p>Заголовок пост: {{post["title"]}}</p>
                     <p>Текст поста: {{post["text"]}}</p>
                     <p>Автор: {{post["author_name"]}} {{post["author_surname"]}}</p>
-                    {% if session.get("user_id") %}
+                    {% if session.get("user_id") == post["author_id"] %}
+                        <a href="{{ url_for('edit', post_id=post['id']) }}">Редактировать</a>
                         <form action="/delete/{{ post['id'] }}" method="post">
                             <button type="submit">Удалить</button>
                         </form>

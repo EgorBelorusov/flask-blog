@@ -1,6 +1,8 @@
+from calendar import error
+
 from werkzeug.security import check_password_hash
-from flask import Flask, request, render_template, redirect, url_for, session
-from db import init_db, get_posts, add_post, delete_posts, add_users, get_user_by_email
+from flask import Flask, request, render_template, redirect, url_for, session, abort
+from db import init_db, get_posts, add_post, delete_posts, add_users, get_user_by_email, update_post, get_post
 from werkzeug.security import generate_password_hash
 from dotenv import load_dotenv
 import os
@@ -133,10 +135,51 @@ def add():
 
 
 
+@app.route("/edit/<int:post_id>", methods=["GET", "POST"])
+def edit(post_id):
+    if session.get('user_id') is None:
+        return redirect(url_for("login"))
+
+    post = get_post(post_id)
+
+    if post is None:
+        abort(404)
+
+    if post["author_id"] != session["user_id"]:
+        abort(403)
+
+    if request.method == "POST":
+        text = request.form.get("text", "").strip()
+        title = request.form.get("title", "").strip()
+
+        if title == "":
+            return render_template("edit.html", post_id=post_id, title=title, text=text, error="Заголовок пустой")
+
+        update_post(post_id, text, title)
+        return redirect(url_for("index"))
+
+    return render_template("edit.html", post_id=post_id, title=post['title'], text=post['text'])
+
+
+
+
+
+
+
 @app.route("/delete/<int:post_id>", methods=["POST"])
 def delete(post_id):
     if session.get('user_id') is None:
         return redirect(url_for("login"))
+
+    delete_post = get_post(post_id)
+
+    if delete_post is None:
+        abort(404)
+
+
+    if delete_post["author_id"] != session["user_id"]:
+        abort(403)
+
 
     delete_posts(post_id)
 

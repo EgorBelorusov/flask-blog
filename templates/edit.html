@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Редактирование</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='site.css')}}">
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Редактирование{% endblock %}
+
+{% block content %}
     <div>
         <div>
             {% if error %}
@@ -18,5 +15,4 @@
             <button type="submit">Изменить</button>
         </form>
     </div>
-</body>
-</html>
+{% endblock %}

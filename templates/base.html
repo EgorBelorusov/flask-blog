@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Блог{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css')}}">
+</head>
+<body>
+    <nav class="nav" aria-label="Основная навигация">
+    <ul class="nav__list">
+        <li class="nav__item">
+            <a href="{{ url_for('index') }}" class="nav__link">Главная</a>
+        </li>
+
+        {% if session.get('user_id') %}
+            <li class="nav__item nav__item--right">
+                <form action="{{ url_for('logout') }}" method="post">
+                    <button type="submit" class="nav__button">Выйти</button>
+                </form>
+            </li>
+        {% else %}
+            <li class="nav__item nav__item--right">
+                <a href="{{ url_for('registration') }}" class="nav__link">Регистрация</a>
+            </li>
+            <li class="nav__item">
+                <a href="{{ url_for('login') }}" class="nav__link">Вход</a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+
+    </ul>
+  </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

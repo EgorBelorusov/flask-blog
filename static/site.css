@@ -1,0 +1,53 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #f4f6f8;
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;      /* auto по бокам центрирует блок */
+    padding: 0 20px;
+}
+
+.nav {
+    background: #2c3e50;
+    padding: 0 20px;
+}
+
+.nav__list {
+    display: flex;          /* пункты в одну строку */
+    align-items: center;    /* выровнять по вертикали */
+    gap: 20px;              /* расстояние между пунктами */
+    list-style: none;       /* убрать точки списка */
+    margin: 0;
+    padding: 12px 0;
+}
+
+.nav__item--right {
+    margin-left: auto;      /* прижимает этот пункт и все после него к правому краю */
+}
+
+.nav__link,
+.nav__button {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.nav__button {
+    background: none;       /* кнопка выглядит как ссылка */
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.nav__link:hover,
+.nav__button:hover {
+    text-decoration: underline;
+}
+
+.nav form {
+    margin: 0;              /* убирает отступ формы, из-за которого «Выйти» было ниже */
+}

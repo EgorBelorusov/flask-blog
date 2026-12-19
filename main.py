@@ -1,4 +1,3 @@
-from calendar import error
 
 from werkzeug.security import check_password_hash
 from flask import Flask, request, render_template, redirect, url_for, session, abort
@@ -132,6 +131,16 @@ def add():
     return redirect(url_for("index")) # перенаправляет на другой адрес, а url_for возвращает адрес который привязан к функции в скобках
 
 
+
+
+@app.route("/post/<int:post_id>")
+def view_post(post_id):
+    post = get_post(post_id)
+
+    if post is None:
+        abort(404)
+
+    return render_template("post.html", post = post)
 
 
 

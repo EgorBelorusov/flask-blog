@@ -5,7 +5,6 @@
 {% block content %}
     <div>
         {% if session.get("user_id") %}
-            <span>Вы вошли</span>
             <h3>Новый пост</h3>
             <form action="{{ url_for('add') }}" method="post">
                 <input type="text" name="title" placeholder="Заголовок">
@@ -18,8 +17,8 @@
     <div>
         {% if result %}
                 {% for post in result %}
-                    <p>Заголовок пост: {{post["title"]}}</p>
-                    <p>Текст поста: {{post["text"]}}</p>
+                    <a href="{{ url_for('view_post', post_id=post['id']) }}">{{ post['title'] }}</a>
+                    <p>Дата публикации: {{ post["created_at"][:16] }}</p>
                     <p>Автор: {{post["author_name"]}} {{post["author_surname"]}}</p>
                     {% if session.get("user_id") == post["author_id"] %}
                         <a href="{{ url_for('edit', post_id=post['id']) }}">Редактировать</a>

@@ -1,6 +1,6 @@
 
 from werkzeug.security import check_password_hash
-from flask import Flask, request, render_template, redirect, url_for, session, abort
+from flask import Flask, request, render_template, redirect, url_for, session, abort, flash
 from db import init_db, get_posts, add_post, delete_posts, add_users, get_user_by_email, update_post, get_post
 from werkzeug.security import generate_password_hash
 from dotenv import load_dotenv
@@ -33,6 +33,9 @@ def index():
 @app.route("/logout", methods=["POST"])
 def logout():
     session.clear()
+
+    flash("Вы вышли", "success")
+
     return redirect(url_for("index"))
 
 
@@ -74,6 +77,8 @@ def authenticate_user():
     session.clear()
     session["user_id"] = user["id"]
 
+    flash("Вы вошли!", "success")
+
     return redirect(url_for("index"))
 
 
@@ -110,9 +115,9 @@ def register():
     if not add:
         return render_template("register.html", error="Почта занята", email=email, surname=surname, name=name, patronymic=patronymic)
 
+    flash("Регистрация прошла успешно, войдите", "success")
 
-
-    return redirect(url_for("index"))
+    return redirect(url_for("login"))
 
 
 
@@ -126,7 +131,14 @@ def add():
     number_user = session.get('user_id')
     title = request.form.get("title", "").strip() # сервер находит данные из текстового поля (input) по его имени name="title" и сохраняет их в переменную title
     text = request.form.get("text", "").strip() # сервер находит данные из большого текстового поля (textarea) по его имени name="text" и сохраняет их в переменную text
+
+    if not title:
+        flash("Заголовок не может быть пустым", "error")
+        return redirect(url_for("index"))
+    
     add_post(title, text, number_user)
+
+    flash("Пост опубликован!", "success")
 
     return redirect(url_for("index")) # перенаправляет на другой адрес, а url_for возвращает адрес который привязан к функции в скобках
 
@@ -165,6 +177,8 @@ def edit(post_id):
             return render_template("edit.html", post_id=post_id, title=title, text=text, error="Заголовок пустой")
 
         update_post(post_id, text, title)
+        flash("Пост изменен!", "success")
+
         return redirect(url_for("index"))
 
     return render_template("edit.html", post_id=post_id, title=post['title'], text=post['text'])
@@ -191,6 +205,8 @@ def delete(post_id):
 
 
     delete_posts(post_id)
+
+    flash("Пост удален!", "success")
 
     return redirect(url_for("index"))
 
